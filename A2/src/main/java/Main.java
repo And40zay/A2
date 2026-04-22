@@ -1,7 +1,6 @@
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -125,18 +124,19 @@ public class Main {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        Map<String, Death_Event> decisionTree1 = program.findAgeValue();
-        for (Map.Entry<String, Death_Event> entry : decisionTree1.entrySet()) {
-            System.out.println("Age: " + entry.getKey() + " => Death Event: " + entry.getValue());
-        }
+        
         // Run KNN classification
         int k = (int) program.amount_Of_Values(); // sqrt of training data size
         ArrayList<String> knnResults = program.classify_knn(filename, test_data, k);
-        
-        // Print only the results in requested format
         System.out.println("=== KNN Classification Results (k=" + k + ") ===");
         for (int i = 0; i < knnResults.size(); i++) {
             System.out.println("Test_data" + (i + 1) + ": " + knnResults.get(i));
+        }
+
+        ArrayList<String> dtResults = program.classify_dt(filename, test_data);
+        System.out.println("=== Decision Tree Results ===");
+        for (int i = 0; i < dtResults.size(); i++) {
+            System.out.println("Test_data" + (i + 1) + ": " + dtResults.get(i));
         }
     }
 }

@@ -1,5 +1,6 @@
 import java.util.AbstractMap;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Map;
 
 enum Age {
@@ -169,6 +170,7 @@ class DistanceEntry {
     }
 }
 
+
 public class Program {
     Node root;
     static ArrayList<Node> training_data = new ArrayList<>();
@@ -183,6 +185,10 @@ public class Program {
 
     public void addChild(Node node) {
         training_data.add(node);
+    }
+    public void addRoot(Node node) 
+    {
+        this.root = node;
     }
     public static double amount_Of_Values()
     {
@@ -224,38 +230,6 @@ public class Program {
             }
         }
     }
-    public static double Death_Event_died()
-    {
-        int count_yes = 0;
-        for(Node node: training_data)
-        {
-            if(node.getDeath_event() == Death_Event.DIED)
-            {
-                count_yes++;
-            }
-        }
-        return count_yes;
-    }
-    public static double Death_Event_Survived()
-    {
-        int count_no = 0;
-        for(Node node: training_data)
-        {
-            if(node.getDeath_event() == Death_Event.SURVIVED)
-            {
-                count_no++;
-            }
-        }
-        return count_no;
-    }
-    public static double entropy_Death_Event()
-    {
-        double death_event_died = Death_Event_died();
-        double death_event_survived = Death_Event_Survived();
-        double total = training_data.size();
-        double entropy = -(death_event_died/total) * Math.log(death_event_died/total)/Math.log(2) - (death_event_survived/total) * Math.log(death_event_survived/total)/Math.log(2);
-        return entropy;
-    }
     public static double age_40_50()
     {
         int count_yes = 0;
@@ -268,6 +242,39 @@ public class Program {
         }
         return count_yes;
     }
+    public static double age_40_50_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[40-50]") && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double age_40_50_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[40-50]") && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_40_50_Survived()
+    {
+        double age_40_50_survived = age_40_50_Survived();
+        double age_40_50_died = age_40_50_Died();
+        double total = age_40_50_survived + age_40_50_died;
+        double e = -(age_40_50_survived/total) * Math.log(age_40_50_survived/total)/Math.log(2) - (age_40_50_died/total) * Math.log(age_40_50_died/total)/Math.log(2);
+        return e;
+    }
+    
     public static double age_51_60()
     {
         int count_yes = 0;
@@ -279,6 +286,38 @@ public class Program {
             }
         }
         return count_yes;
+    }
+    public static double age_51_60_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[51-60]") && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double age_51_60_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[51-60]") && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_age_51_60_Survived()
+    {
+        double age_51_60_survived = age_51_60_Survived();
+        double age_51_60_died = age_51_60_Died();
+        double total = age_51_60_survived + age_51_60_died;
+        double e = -(age_51_60_survived/total) * Math.log(age_51_60_survived/total)/Math.log(2) - (age_51_60_died/total) * Math.log(age_51_60_died/total)/Math.log(2);
+        return e;
     }
     
     public static double age_61_70()
@@ -293,6 +332,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double age_61_70_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[61-70]") && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double age_61_70_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("[61-70]") && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_age_61_70_Survived()
+    {
+        double age_61_70_survived = age_61_70_Survived();
+        double age_61_70_died = age_61_70_Died();
+        double total = age_61_70_survived + age_61_70_died;
+        double e = -(age_61_70_survived/total) * Math.log(age_61_70_survived/total)/Math.log(2) - (age_61_70_died/total) * Math.log(age_61_70_died/total)/Math.log(2);
+        return e;
+    }
     public static double age70plus()
     {
         int count = 0;
@@ -304,6 +375,38 @@ public class Program {
             }
         }
         return count;
+    }
+    public static double age70plus_Survived()
+    {
+        int count = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("70plus") && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    public static double age70plus_Died()
+    {
+        int count = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAge().equals("70plus") && node.getDeath_event() == Death_Event.DIED)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
+    public static double e_age70plus_Survived()
+    {
+        double age70plus_survived = age70plus_Survived();
+        double age70plus_died = age70plus_Died();
+        double total = age70plus_survived + age70plus_died;
+        double e = -(age70plus_survived/total) * Math.log(age70plus_survived/total)/Math.log(2) - (age70plus_died/total) * Math.log(age70plus_died/total)/Math.log(2);
+        return e;
     }
     public static double entropy_Age()
     {
@@ -338,6 +441,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double yes_Aniemia_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAniemia() == true && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double yes_Aniemia_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAniemia() == true && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_yes_Aniemia_Survived()
+    {
+        double yes_aniemia_survived = yes_Aniemia_Survived();
+        double yes_aniemia_died = yes_Aniemia_Died();
+        double total = yes_aniemia_survived + yes_aniemia_died;
+        double e = -(yes_aniemia_survived/total) * Math.log(yes_aniemia_survived/total)/Math.log(2) - (yes_aniemia_died/total) * Math.log(yes_aniemia_died/total)/Math.log(2);
+        return e;
+    }
     public static double no_Aniemia()
     {
         int count_no = 0;
@@ -349,6 +484,38 @@ public class Program {
             }
         }
         return count_no;
+    }
+    public static double no_Aniemia_Survived()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAniemia() == false && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double no_Aniemia_Died()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getAniemia() == false && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double e_no_Aniemia_Survived()
+    {
+        double no_aniemia_survived = no_Aniemia_Survived();
+        double no_aniemia_died = no_Aniemia_Died();
+        double total = no_aniemia_survived + no_aniemia_died;
+        double e = -(no_aniemia_survived/total) * Math.log(no_aniemia_survived/total)/Math.log(2) - (no_aniemia_died/total) * Math.log(no_aniemia_died/total)/Math.log(2);
+        return e;
     }
     public static double entropy_Aniemia()
     {
@@ -379,6 +546,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double CPK_Normal_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getCpk() == CPK.NORMAL && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double CPK_Normal_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getCpk() == CPK.NORMAL && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_CPK_Normal_Survived()
+    {
+        double cpk_normal_survived = CPK_Normal_Survived();
+        double cpk_normal_died = CPK_Normal_Died();
+        double total = cpk_normal_survived + cpk_normal_died;
+        double e = -(cpk_normal_survived/total) * Math.log(cpk_normal_survived/total)/Math.log(2) - (cpk_normal_died/total) * Math.log(cpk_normal_died/total)/Math.log(2);
+        return e;
+    }
     public static double CPK_High()
     {
         int count_yes = 0;
@@ -391,6 +590,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double CPK_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getCpk() == CPK.HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double CPK_High_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getCpk() == CPK.HIGH && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_CPK_High_Survived()
+    {
+        double cpk_high_survived = CPK_High_Survived();
+        double cpk_high_died = CPK_High_Died();
+        double total = cpk_high_survived + cpk_high_died;
+        double e = -(cpk_high_survived/total) * Math.log(cpk_high_survived/total)/Math.log(2) - (cpk_high_died/total) * Math.log(cpk_high_died/total)/Math.log(2);
+        return e;
+    }
     public static double CPK_Very_High()
     {
         int count_yes = 0;
@@ -402,6 +633,36 @@ public class Program {
         }
         return count_yes;
     }
+    public static double CPK_Very_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getCpk() == CPK.VERY_HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double CPK_Very_High_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getCpk() == CPK.VERY_HIGH && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_CPK_Very_High_Survived()
+    {
+        double cpk_very_high_survived = CPK_Very_High_Survived();
+        double cpk_very_high_died = CPK_Very_High_Died();
+        double total = cpk_very_high_survived + cpk_very_high_died;
+        double e = -(cpk_very_high_survived/total) * Math.log(cpk_very_high_survived/total)/Math.log(2) - (cpk_very_high_died/total) * Math.log(cpk_very_high_died/total)/Math.log(2);
+        return e;
+    }
     public static double CPK_Severely_High()
     {
         int count_yes = 0;
@@ -412,6 +673,36 @@ public class Program {
             }
         }        return count_yes;
     }   
+        public static double CPK_Severely_High_Survived()
+        {
+            int count_yes = 0;
+            for(Node node: training_data)        {
+                if(node.getCpk() == CPK.SEVERELY_HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+                {
+                    count_yes++;
+                }
+            }
+            return count_yes;
+        }
+        public static double CPK_Severely_High_Died()
+        {
+            int count_yes = 0;
+            for(Node node: training_data)        {
+                if(node.getCpk() == CPK.SEVERELY_HIGH && node.getDeath_event() == Death_Event.DIED)
+                {
+                    count_yes++;
+                }
+            }
+            return count_yes;
+        }
+        public static double e_CPK_Severely_High_Survived()
+        {
+            double cpk_severely_high_survived = CPK_Severely_High_Survived();
+            double cpk_severely_high_died = CPK_Severely_High_Died();
+            double total = cpk_severely_high_survived + cpk_severely_high_died;
+            double e = -(cpk_severely_high_survived/total) * Math.log(cpk_severely_high_survived/total)/Math.log(2) - (cpk_severely_high_died/total) * Math.log(cpk_severely_high_died/total)/Math.log(2);
+            return e;
+        }
     public static double entropy_Cpk()
     {
         double cpk_normal = CPK_Normal();
@@ -443,6 +734,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double diabetes_Yes_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDiabetes() == true && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double diabetes_Yes_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDiabetes() == true && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_diabetes_Yes_Survived()
+    {
+        double diabetes_yes_survived = diabetes_Yes_Survived();
+        double diabetes_yes_died = diabetes_Yes_Died();
+        double total = diabetes_yes_survived + diabetes_yes_died;
+        double e = -(diabetes_yes_survived/total) * Math.log(diabetes_yes_survived/total)/Math.log(2) - (diabetes_yes_died/total) * Math.log(diabetes_yes_died/total)/Math.log(2);
+        return e;
+    }
     public static double diabetes_No()
     {
         int count_no = 0;
@@ -454,6 +777,38 @@ public class Program {
             }
         }
         return count_no;
+    }
+    public static double diabetes_No_Survived()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDiabetes() == false && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double diabetes_No_Died()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDiabetes() == false && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double e_diabetes_No_Survived()//come back to
+    {
+        double diabetes_no_survived = diabetes_No_Survived();
+        double diabetes_no_died = diabetes_No_Died();
+        double total = diabetes_no_survived + diabetes_no_died;
+        double e = -(diabetes_no_survived/total) * Math.log(diabetes_no_survived/total)/Math.log(2) - (diabetes_no_died/total) * Math.log(diabetes_no_died/total)/Math.log(2);
+        return e;
     }
     public static double entropy_Diabetes()
     {
@@ -472,7 +827,7 @@ public class Program {
         }
         return ejection_fraction_list;
     }
-    public double ejection_fraction_Low()
+    public static double ejection_fraction_Low()
     {
         int count_yes = 0;
         for(Node node: training_data)
@@ -484,7 +839,41 @@ public class Program {
         }
         return count_yes;
     }
-    public double ejection_fraction_Mildly_Low()
+    public static double ejection_fraction_Low_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getEjection_fraction() == Ejection_Fraction.LOW && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double ejection_fraction_Low_Died()
+    {
+        int count_yes = 0;
+
+        for(Node node: training_data)
+        {
+            if(node.getEjection_fraction() == Ejection_Fraction.LOW && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public double e_enjection_fraction_Low_Survived()
+    {
+        double ejection_fraction_low_survived = ejection_fraction_Low_Survived();
+        double ejection_fraction_low_died = ejection_fraction_Low_Died();
+        double total = ejection_fraction_low_survived + ejection_fraction_low_died;
+        double e = -(ejection_fraction_low_survived/total) * Math.log(ejection_fraction_low_survived/total)/Math.log(2) - (ejection_fraction_low_died/total) * Math.log(ejection_fraction_low_died/total)/Math.log(2);
+        return e;
+    }
+
+    public static double ejection_fraction_Mildly_Low()
     {
         int count_yes = 0;
         for(Node node: training_data)        {
@@ -495,7 +884,38 @@ public class Program {
         }        
         return count_yes;
     }
-    public double ejection_fraction_Boarderline()
+    public static double ejection_fraction_Mildly_Low_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getEjection_fraction() == Ejection_Fraction.MILDLY_LOW && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double ejection_fraction_Mildly_Low_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getEjection_fraction() == Ejection_Fraction.MILDLY_LOW && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_enjection_fraction_Mildly_Low_Survived()
+    {
+        double ejection_fraction_mildly_low_survived = ejection_fraction_Mildly_Low_Survived();
+        double ejection_fraction_mildly_low_died = ejection_fraction_Mildly_Low_Died();
+        double total = ejection_fraction_mildly_low_survived + ejection_fraction_mildly_low_died;
+        double e = -(ejection_fraction_mildly_low_survived/total) * Math.log(ejection_fraction_mildly_low_survived/total)/Math.log(2) - (ejection_fraction_mildly_low_died/total) * Math.log(ejection_fraction_mildly_low_died/total)/Math.log(2);
+        return e;
+    }
+    
+    public static double ejection_fraction_Boarderline()
     {
         int count_yes = 0;
         for(Node node: training_data)        {
@@ -506,7 +926,39 @@ public class Program {
         }        
         return count_yes;
     }
-    public double ejection_fraction_Normal()
+    public static double ejection_fraction_Boarderline_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getEjection_fraction() == Ejection_Fraction.BOARDERLINE && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double ejection_fraction_Boarderline_Died()
+    {        
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getEjection_fraction() == Ejection_Fraction.BOARDERLINE && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_enjection_fraction_Boarderline_Survived()
+    {
+        double ejection_fraction_boarderline_survived = ejection_fraction_Boarderline_Survived();
+        double ejection_fraction_boarderline_died = ejection_fraction_Boarderline_Died();
+        double total = ejection_fraction_boarderline_survived + ejection_fraction_boarderline_died;
+        double e = -(ejection_fraction_boarderline_survived/total) * Math.log(ejection_fraction_boarderline_survived/total)/Math.log(2) - (ejection_fraction_boarderline_died/total) * Math.log(ejection_fraction_boarderline_died/total)/Math.log(2);
+        return e;
+    }
+
+    public static double ejection_fraction_Normal()
     {
         int count_yes = 0;
         for(Node node: training_data)        {
@@ -516,6 +968,36 @@ public class Program {
             }
         }        
         return count_yes;
+    }
+    public static double ejection_fraction_Normal_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getEjection_fraction() == Ejection_Fraction.NORMAL && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double ejection_fraction_Normal_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getEjection_fraction() == Ejection_Fraction.NORMAL && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_enjection_fraction_Normal_Survived()
+    {
+        double ejection_fraction_normal_survived = ejection_fraction_Normal_Survived();
+        double ejection_fraction_normal_died = ejection_fraction_Normal_Died();
+        double total = ejection_fraction_normal_survived + ejection_fraction_normal_died;
+        double e = -(ejection_fraction_normal_survived/total) * Math.log(ejection_fraction_normal_survived/total)/Math.log(2) - (ejection_fraction_normal_died/total) * Math.log(ejection_fraction_normal_died/total)/Math.log(2);
+        return e;
     }
     public double entropy_Ejection_Fraction()
     {
@@ -536,7 +1018,7 @@ public class Program {
         }
         return high_blood_pressure_list;
     }
-    public static double high_blood_pressure_NO()
+    public static double high_blood_pressure_No()
     {
         int count_no = 0;
         for(Node node: training_data)
@@ -547,6 +1029,38 @@ public class Program {
             }
         }
         return count_no;
+    }
+    public static double high_blood_pressure_No_Survived()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getHigh_blood_pressure() == false && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double high_blood_pressure_No_Died()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getHigh_blood_pressure() == false && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double e_high_blood_pressure_No_Survived()
+    {
+        double high_blood_pressure_no_survived = high_blood_pressure_No_Survived();
+        double high_blood_pressure_no_died = high_blood_pressure_No_Died();
+        double total = high_blood_pressure_no_survived + high_blood_pressure_no_died;
+        double e = -(high_blood_pressure_no_survived/total) * Math.log(high_blood_pressure_no_survived/total)/Math.log(2) - (high_blood_pressure_no_died/total) * Math.log(high_blood_pressure_no_died/total)/Math.log(2);
+        return e;
     }
     public static double high_blood_pressure_Yes()
     {
@@ -560,10 +1074,42 @@ public class Program {
         }
         return count_yes;
     }
+    public static double high_blood_pressure_Yes_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getHigh_blood_pressure() == true && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double high_blood_pressure_Yes_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getHigh_blood_pressure() == true && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_high_blood_pressure_Yes_Survived()
+    {
+        double high_blood_pressure_yes_survived = high_blood_pressure_Yes_Survived();
+        double high_blood_pressure_yes_died = high_blood_pressure_Yes_Died();
+        double total = high_blood_pressure_yes_survived + high_blood_pressure_yes_died;
+        double e = -(high_blood_pressure_yes_survived/total) * Math.log(high_blood_pressure_yes_survived/total)/Math.log(2) - (high_blood_pressure_yes_died/total) * Math.log(high_blood_pressure_yes_died/total)/Math.log(2);
+        return e;
+    }
     public static double high_blood_pressure_Entropy()
     {
         double high_blood_pressure_yes = high_blood_pressure_Yes();
-        double high_blood_pressure_no = high_blood_pressure_NO();
+        double high_blood_pressure_no = high_blood_pressure_No();
         double total = high_blood_pressure_yes + high_blood_pressure_no;
         double entropy = -(high_blood_pressure_yes/total) * Math.log(high_blood_pressure_yes/total)/Math.log(2) - (high_blood_pressure_no/total) * Math.log(high_blood_pressure_no/total)/Math.log(2);
         return entropy;
@@ -589,6 +1135,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double platelets_Low_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getPlatelets() == Platelets.LOW && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double platelets_Low_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getPlatelets() == Platelets.LOW && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_platelets_Low_Survived()
+    {
+        double platelets_low_survived = platelets_Low_Survived();
+        double platelets_low_died = platelets_Low_Died();
+        double total = platelets_low_survived + platelets_low_died;
+        double e = -(platelets_low_survived/total) * Math.log(platelets_low_survived/total)/Math.log(2) - (platelets_low_died/total) * Math.log(platelets_low_died/total)/Math.log(2);
+        return e;
+    }
     public static double platelets_Normal()
     {
         int count_yes = 0;
@@ -600,6 +1178,37 @@ public class Program {
         }        
         return count_yes;
     }
+    public static double platelets_Normal_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getPlatelets() == Platelets.NORMAL && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double platelets_Normal_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getPlatelets() == Platelets.NORMAL && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_platelets_Normal_Survived()
+    {
+        double platelets_normal_survived = platelets_Normal_Survived();
+        double platelets_normal_died = platelets_Normal_Died();
+        double total = platelets_normal_survived + platelets_normal_died;
+        double e = -(platelets_normal_survived/total) * Math.log(platelets_normal_survived/total)/Math.log(2) - (platelets_normal_died/total) * Math.log(platelets_normal_died/total)/Math.log(2);
+        return e;
+    }
+
     public static double platelets_High()
     {
         int count_yes = 0;
@@ -611,6 +1220,37 @@ public class Program {
         }        
         return count_yes;
     }
+    public static double platelets_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getPlatelets() == Platelets.HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double platelets_High_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getPlatelets() == Platelets.HIGH && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double e_platelets_High_Survived()
+    {
+        double platelets_high_survived = platelets_High_Survived();
+        double platelets_high_died = platelets_High_Died();
+        double total = platelets_high_survived + platelets_high_died;
+        double e = -(platelets_high_survived/total) * Math.log(platelets_high_survived/total)/Math.log(2) - (platelets_high_died/total) * Math.log(platelets_high_died/total)/Math.log(2);
+        return e;
+    }
+    
     public static double platelets_Very_High()
     {
         int count_yes = 0;
@@ -622,6 +1262,36 @@ public class Program {
         }        
         return count_yes;
     }  
+    public static double platelets_Very_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getPlatelets() == Platelets.VERY_HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double platelets_Very_High_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)       
+        {
+            if(node.getPlatelets() == Platelets.VERY_HIGH && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_platelets_Very_High_Survived()
+    {
+        double platelets_very_high_survived = platelets_Very_High_Survived();
+        double platelets_very_high_died = platelets_Very_High_Died();
+        double total = platelets_very_high_survived + platelets_very_high_died;
+        double e = -(platelets_very_high_survived/total) * Math.log(platelets_very_high_survived/total)/Math.log(2) - (platelets_very_high_died/total) * Math.log(platelets_very_high_died/total)/Math.log(2);
+        return e;
+    }
     public static double entropy_Platelets()
     {
         double platelets_low = platelets_Low();
@@ -653,6 +1323,37 @@ public class Program {
         }
         return count_yes;
     }
+    public static double serum_creatinine_Low_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.LOW && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double serum_creatinine_Low_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.LOW && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_serum_creatinine_Low_Survived()
+    {
+        double serum_creatinine_low_survived = serum_creatinine_Low_Survived();
+        double serum_creatinine_low_died = serum_creatinine_Low_Died();
+        double total = serum_creatinine_low_survived + serum_creatinine_low_died;
+        double e = -(serum_creatinine_low_survived/total) * Math.log(serum_creatinine_low_survived/total)/Math.log(2) - (serum_creatinine_low_died/total) * Math.log(serum_creatinine_low_died/total)/Math.log(2);
+        return e;
+    }
     public static double serum_creatinine_Normal()
     {
         int count_yes = 0;
@@ -664,6 +1365,37 @@ public class Program {
         }        
         return count_yes;
     }
+    public static double serum_creatinine_Normal_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.NORMAL && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double serum_creatinine_Normal_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.NORMAL && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_serum_creatinine_Normal_Survived()
+    {
+        double serum_creatinine_normal_survived = serum_creatinine_Normal_Survived();
+        double serum_creatinine_normal_died = serum_creatinine_Normal_Died();
+        double total = serum_creatinine_normal_survived + serum_creatinine_normal_died;
+        double e = -(serum_creatinine_normal_survived/total) * Math.log(serum_creatinine_normal_survived/total)/Math.log(2) - (serum_creatinine_normal_died/total) * Math.log(serum_creatinine_normal_died/total)/Math.log(2);
+        return e;
+    }
     public static double serum_creatinine_High()
     {
         int count_yes = 0;
@@ -674,7 +1406,38 @@ public class Program {
             }        }        
         return count_yes;
     }
+    public static double serum_creatinine_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }        
+        return count_yes;
+    }
+    public static double serum_creatinine_High_Died()
+    {        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_creatinine() == Serum_Creatinine.HIGH && node.getDeath_event() == Death_Event.DIED)
+            {                
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_serum_creatinine_High_Survived()
+    {
+        double serum_creatinine_high_survived = serum_creatinine_High_Survived();
+        double serum_creatinine_high_died = serum_creatinine_High_Died();
+        double total = serum_creatinine_high_survived + serum_creatinine_high_died;
+        double e = -(serum_creatinine_high_survived/total) * Math.log(serum_creatinine_high_survived/total)/Math.log(2) - (serum_creatinine_high_died/total) * Math.log(serum_creatinine_high_died/total)/Math.log(2);
+        return e;
+    }
     public static double entropy_Serum_Creatinine()
+    
     {
         double serum_creatinine_low = serum_creatinine_Low();
         double serum_creatinine_normal = serum_creatinine_Normal();
@@ -704,6 +1467,39 @@ public class Program {
         }
         return count_yes;
     }
+    public static double serum_sodium_Low_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.LOW && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double serum_sodium_Low_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.LOW && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_serum_sodium_Low_Survived()
+    {
+        double serum_sodium_low_survived = serum_sodium_Low_Survived();
+        double serum_sodium_low_died = serum_sodium_Low_Died();
+        double total = serum_sodium_low_survived + serum_sodium_low_died;
+        double e = -(serum_sodium_low_survived/total) * Math.log(serum_sodium_low_survived/total)/Math.log(2) - (serum_sodium_low_died/total) * Math.log(serum_sodium_low_died/total)/Math.log(2);
+        return e;
+    }
+
     public static double serum_sodium_Normal()
     {
         int count_yes = 0;
@@ -716,6 +1512,40 @@ public class Program {
         }        
         return count_yes;
     }
+    public static double serum_sodium_Normal_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.NORMAL && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }        
+        }        
+        return count_yes;
+    }
+    public static double serum_sodium_Normal_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.NORMAL && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }        
+        }        
+        return count_yes;
+    }
+    public static double e_serum_sodium_Normal_Survived()
+    {
+        double serum_sodium_normal_survived = serum_sodium_Normal_Survived();
+        double serum_sodium_normal_died = serum_sodium_Normal_Died();
+        double total = serum_sodium_normal_survived + serum_sodium_normal_died;
+        double e = -(serum_sodium_normal_survived/total) * Math.log(serum_sodium_normal_survived/total)/Math.log(2) - (serum_sodium_normal_died/total) * Math.log(serum_sodium_normal_died/total)/Math.log(2);
+        return e;
+    }
+
+
     public static double serum_sodium_High()    
     {
         int count_yes = 0;
@@ -727,6 +1557,38 @@ public class Program {
             }        
         }        
         return count_yes;
+    }
+    public static double serum_sodium_High_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.HIGH && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }        
+        }        
+        return count_yes;
+    }
+    public static double serum_sodium_High_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)        
+        {
+            if(node.getSerum_sodium() == Serum_Sodium.HIGH && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }        
+        }        
+        return count_yes;
+    }
+    public static double e_serum_sodium_High_Survived()
+    {
+        double serum_sodium_high_survived = serum_sodium_High_Survived();
+        double serum_sodium_high_died = serum_sodium_High_Died();
+        double total = serum_sodium_high_survived + serum_sodium_high_died;
+        double e = -(serum_sodium_high_survived/total) * Math.log(serum_sodium_high_survived/total)/Math.log(2) - (serum_sodium_high_died/total) * Math.log(serum_sodium_high_died/total)/Math.log(2);
+        return e;
     }
     public static double entropy_Serum_Sodium()
     {
@@ -756,8 +1618,41 @@ public class Program {
                 count_yes++;
             }
         }
-        return (double)count_yes/training_data.size();
+        return count_yes;
     }
+    public static double find_Sex_M_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSex() == Sex.M && node.getDeath_event() == Death_Event.SURVIVED);
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double find_Sex_M_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSex() == Sex.M && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_find_Sex_M_Survived()
+    {
+        double find_Sex_M_S = find_Sex_M_Survived();
+        double find_Sex_M_D = find_Sex_M_Died();
+        double total = find_Sex_M_D + find_Sex_M_S;
+        double e = -(find_Sex_M_S/total) * Math.log(find_Sex_M_S/total)/Math.log(2) - (find_Sex_M_D/total) * Math.log(find_Sex_M_D/total)/Math.log(2);
+        return e;
+    }
+
     public static double find_Sex_F()
     {
         int count_yes = 0;
@@ -768,7 +1663,38 @@ public class Program {
                 count_yes++;
             }
         }
-        return (double)count_yes/training_data.size();
+        return count_yes;
+    }
+    public static double find_Sex_F_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSex() == Sex.F && node.getDeath_event() == Death_Event.SURVIVED);
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double find_Sex_F_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSex() == Sex.F && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }        return count_yes;
+    }
+    public static double e_find_Sex_F_Survived()
+    {
+        double find_Sex_F_S = find_Sex_F_Survived();
+        double find_Sex_F_D = find_Sex_F_Died();
+        double total = find_Sex_F_S + find_Sex_F_D;
+        double e = -(find_Sex_F_S/total) * Math.log(find_Sex_F_S/total)/Math.log(2) - (find_Sex_F_D/total) * Math.log(find_Sex_F_D/total)/Math.log(2);
+        return e;
     }
     public static double find_sex_entropy()
     {
@@ -799,6 +1725,38 @@ public class Program {
         }
         return count_yes;
     }
+    public static double smoking_Yes_Survived()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSmoking() == true && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double smoking_Yes_Died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSmoking() == true && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double e_smoking_Yes_Survived()
+    {
+        double smoking_yes_survived = smoking_Yes_Survived();
+        double smoking_yes_died = smoking_Yes_Died();
+        double total = smoking_yes_survived + smoking_yes_died;
+        double e = -(smoking_yes_survived/total) * Math.log(smoking_yes_survived/total)/Math.log(2) - (smoking_yes_died/total) * Math.log(smoking_yes_died/total)/Math.log(2);
+        return e;
+    }
     public static double smoking_No()    
     {
         int count_no = 0;
@@ -810,6 +1768,38 @@ public class Program {
             }
         }
         return count_no;
+    }
+    public static double smoking_No_Survived()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSmoking() == false && node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double smoking_No_Died()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getSmoking() == false && node.getDeath_event() == Death_Event.DIED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double e_smoking_No_Survived()
+    {
+        double smoking_no_survived = smoking_No_Survived();
+        double smoking_no_died = smoking_No_Died();
+        double total = smoking_no_survived + smoking_no_died;
+        double e = -(smoking_no_survived/total) * Math.log(smoking_no_survived/total)/Math.log(2) - (smoking_no_died/total) * Math.log(smoking_no_died/total)/Math.log(2);
+        return e;
     }
     public static double entropy_Smoking()
     {
@@ -838,7 +1828,8 @@ public class Program {
                 count++;
             }
         }
-        return (double)count/training_data.size();
+        double k = amount_Of_Values();
+        return (double)count/k;
     }
     public static double caluclateDeathEvent_False()
     {
@@ -850,15 +1841,48 @@ public class Program {
                 count++;
             }
         }
-        return (double)count/training_data.size();
+        double k = amount_Of_Values();
+        return (double)count/k;
     }
-    public static double calculateEntropy()
+    public static double e_deathEvent()
     {
         //I(x1/d,x2/y) = -(x1/d)ln(x1/d)/ln(2) - (x2/y)ln(x2/y)/ln(2)
-        
+
         double death_event_true = caluclateDeathEvent_True();
         double death_event_false = caluclateDeathEvent_False();
         double entropy = -(death_event_true) * Math.log(death_event_true)/Math.log(2) - (death_event_false) * Math.log(death_event_false)/Math.log(2);
+        return entropy;
+    }
+    public static double Death_Event_died()
+    {
+        int count_yes = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDeath_event() == Death_Event.DIED)
+            {
+                count_yes++;
+            }
+        }
+        return count_yes;
+    }
+    public static double Death_Event_Survived()
+    {
+        int count_no = 0;
+        for(Node node: training_data)
+        {
+            if(node.getDeath_event() == Death_Event.SURVIVED)
+            {
+                count_no++;
+            }
+        }
+        return count_no;
+    }
+    public static double entropy_Death_Event()
+    {
+        double death_event_died = Death_Event_died();
+        double death_event_survived = Death_Event_Survived();
+        double total = training_data.size();
+        double entropy = -(death_event_died/total) * Math.log(death_event_died/total)/Math.log(2) - (death_event_survived/total) * Math.log(death_event_survived/total)/Math.log(2);
         return entropy;
     }
     public static ArrayList<ArrayList<Map.Entry<Double, Node>>> preformDataPreprocessing()
@@ -924,6 +1948,7 @@ public class Program {
     
     public static double calculateDistance(Node testNode, Node trainNode) {
         int count = 0;
+       
 
         if(!testNode.getAge().equals(trainNode.getAge()))
             count++;
@@ -1003,21 +2028,172 @@ public class Program {
     }
 
 
-    public ArrayList<String> classify_dt(String training_filename, String testing_filename) {
-        return new ArrayList<>();
+    public ArrayList<String> classify_dt(String training_filename, String testing_filename) 
+    {
+        ArrayList<String> predictions = new ArrayList<>();
+        ArrayList<Integer> attributes = new ArrayList<>();
+        for (int i = 0; i < 11; i++) 
+        {
+            attributes.add(i);
+        }
 
-      
+        DecisionTreeNode root = buildDecisionTree(training_data, attributes);
+        for (Node testNode : testing_data) 
+        {
+            Death_Event prediction = classifyNode(testNode, root);
+            predictions.add(prediction == Death_Event.DIED ? "died" : "survived");
+        }
+        return predictions;
     }
 
-    public ArrayList<String> classify_knnplus(String training_filename, String testing_filename, int k) {
-        return new ArrayList<>();
+    private static boolean allSameClass(ArrayList<Node> data) 
+    {
+        if (data.isEmpty()) return true;
+        Death_Event first = data.get(0).getDeath_event();
+        for (Node node : data) {
+            if (node.getDeath_event() != first) return false;
+        }
+        return true;
     }
 
-    public ArrayList<String> classify_dtplus(String training_filename, String testing_filename) {
-        return new ArrayList<>();
+    private static Death_Event majorityClass(ArrayList<Node> data) {
+        int died = 0;
+        int survived = 0;
+        for (Node node : data) 
+        {
+            if (node.getDeath_event() == Death_Event.DIED) died++;
+            else survived++;
+        }
+        return died >= survived ? Death_Event.DIED : Death_Event.SURVIVED;
+    }
+
+    private static double entropyOfNodes(ArrayList<Node> data) {
+        if (data.isEmpty()) return 0.0;
+        int died = 0;
+        int survived = 0;
+        for (Node node : data) {
+            if (node.getDeath_event() == Death_Event.DIED) died++;
+            else survived++;
+        }
+        double total = data.size();
+        double entropy = 0.0;
+        if (died > 0) {
+            double p = died / total;
+            entropy -= p * Math.log(p) / Math.log(2);
+        }
+        if (survived > 0) {
+            double p = survived / total;
+            entropy -= p * Math.log(p) / Math.log(2);
+        }
+        return entropy;
+    }
+
+    private static String getAttributeValue(Node node, int index) {
+        switch (index) {
+            case 0: return node.getAge() == null ? "" : node.getAge();
+            case 1: return node.getAniemia() ? "yes" : "no";
+            case 2: return node.getCpk() == null ? "" : node.getCpk().name();
+            case 3: return node.getDiabetes() ? "yes" : "no";
+            case 4: return node.getEjection_fraction() == null ? "" : node.getEjection_fraction().name();
+            case 5: return node.getHigh_blood_pressure() ? "yes" : "no";
+            case 6: return node.getPlatelets() == null ? "" : node.getPlatelets().name();
+            case 7: return node.getSerum_creatinine() == null ? "" : node.getSerum_creatinine().name();
+            case 8: return node.getSerum_sodium() == null ? "" : node.getSerum_sodium().name();
+            case 9: return node.getSex() == null ? "" : node.getSex().name();
+            case 10: return node.getSmoking() ? "yes" : "no";
+            default: return "";
+        }
+    }
+
+    private static String attributeName(int index) {
+        switch (index) {
+            case 0: return "age";
+            case 1: return "anaemia";
+            case 2: return "cpk";
+            case 3: return "diabetes";
+            case 4: return "ejection_fraction";
+            case 5: return "high_blood_pressure";
+            case 6: return "platelets";
+            case 7: return "serum_creatinine";
+            case 8: return "serum_sodium";
+            case 9: return "sex";
+            case 10: return "smoking";
+            default: return "unknown";
+        }
+    }
+
+    private static Map<String, ArrayList<Node>> partitionByAttribute(ArrayList<Node> data, int attributeIndex) {
+        Map<String, ArrayList<Node>> partitions = new HashMap<>();
+        for (Node node : data) {
+            String key = getAttributeValue(node, attributeIndex);
+            partitions.computeIfAbsent(key, k -> new ArrayList<>()).add(node);
+        }
+        return partitions;
+    }
+
+    private static double informationGain(ArrayList<Node> data, int attributeIndex) {
+        double parentEntropy = entropyOfNodes(data);
+        if (data.isEmpty()) return 0.0;
+        Map<String, ArrayList<Node>> partitions = partitionByAttribute(data, attributeIndex);
+        double weightedEntropy = 0.0;
+        for (ArrayList<Node> subset : partitions.values()) {
+            weightedEntropy += subset.size() / (double) data.size() * entropyOfNodes(subset);
+        }
+        return parentEntropy - weightedEntropy;
+    }
+
+    public DecisionTreeNode buildDecisionTree(ArrayList<Node> data, ArrayList<Integer> attributes) {
+        if (data.isEmpty()) {
+            return new DecisionTreeNode(majorityClass(training_data));
+        }
+        if (allSameClass(data)) {
+            return new DecisionTreeNode(data.get(0).getDeath_event());
+        }
+        if (attributes.isEmpty()) {
+            return new DecisionTreeNode(majorityClass(data));
+        }
+
+        double bestGain = -1.0;
+        int bestAttribute = -1;
+        for (int attribute : attributes) {
+            double gain = informationGain(data, attribute);
+            if (gain > bestGain) {
+                bestGain = gain;
+                bestAttribute = attribute;
+            }
+        }
+
+        if (bestAttribute < 0 || bestGain <= 0.0) {
+            return new DecisionTreeNode(majorityClass(data));
+        }
+
+        DecisionTreeNode node = new DecisionTreeNode(bestAttribute, attributeName(bestAttribute));
+        ArrayList<Integer> remaining = new ArrayList<>(attributes);
+        remaining.remove((Integer) bestAttribute);
+
+        Map<String, ArrayList<Node>> partitions = partitionByAttribute(data, bestAttribute);
+        for (Map.Entry<String, ArrayList<Node>> entry : partitions.entrySet()) {
+            String value = entry.getKey();
+            ArrayList<Node> subset = entry.getValue();
+            node.addChild(value, buildDecisionTree(subset, remaining));
+        }
+        return node;
+    }
+
+    public Death_Event classifyNode(Node testNode, DecisionTreeNode node) {
+        if (node == null) 
+        {
+            return majorityClass(training_data);
+        }
+        if (node.isLeaf()) 
+        {
+            return node.getPrediction();
+        }
+        String value = getAttributeValue(testNode, node.getFeatureIndex());
+        DecisionTreeNode child = node.getChild(value);
+        if (child != null) {
+            return classifyNode(testNode, child);
+        }
+        return majorityClass(training_data);
     }
 }
-
-
-
-//P(survived/age) = P(age = 50-61)* E(survived, died) + P(age = 61-70)* E(survived, died) + P(age = 70-80)* E(survived, died) + P(age = 80-90)* E(survived, died) + P(age = 90-100)* E(survived, died)
