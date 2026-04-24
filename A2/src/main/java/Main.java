@@ -133,7 +133,7 @@ public class Main {
             System.out.println("Test_data" + (i + 1) + ": " + knnResults.get(i));
         }
 
-        ArrayList<String> dtResults = program.classify_dt(filename, test_data);
+        ArrayList<String> dtResults = program.classify_dtplus(filename, test_data);
         System.out.println("=== Decision Tree Results ===");
         for (int i = 0; i < dtResults.size(); i++) {
             System.out.println("Test_data" + (i + 1) + ": " + dtResults.get(i));

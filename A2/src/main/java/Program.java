@@ -2026,7 +2026,25 @@ public class Program {
 
         return predictions;
     }
+    public ArrayList<String> classify_dtplus(String training_filename, String testing_filename) 
+    {
+        
 
+        ArrayList<String> predictions = new ArrayList<>();
+        ArrayList<Integer> attributes = new ArrayList<>();
+        for (int i = 0; i < 11; i++)
+        {
+            attributes.add(i);
+        }
+        DecisionTreeNode rootOne = buildDecisionTree(training_data, attributes);
+        for(Node testNode: testing_data)
+        {
+            Death_Event prediction = classifyNode(testNode, rootOne);
+            predictions.add(prediction == Death_Event.DIED ? "died" : "survived");
+            
+        }
+        return predictions;
+    }
 
     public ArrayList<String> classify_dt(String training_filename, String testing_filename) 
     {
@@ -2067,7 +2085,7 @@ public class Program {
         return died >= survived ? Death_Event.DIED : Death_Event.SURVIVED;
     }
 
-    private static double entropyOfNodes(ArrayList<Node> data) {
+    private static double entropyOfNodes(ArrayList<Node> data) {    // root node calulation
         if (data.isEmpty()) return 0.0;
         int died = 0;
         int survived = 0;
